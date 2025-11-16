@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大乐透中奖查询</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>大乐透中奖查询系统</h1>
+        
+        <div class="user-numbers">
+            <h2>您的号码</h2>
+            <div class="number-groups">
+                <div class="group">
+                    <h3>第一串号码</h3>
+                    <ul>
+                        <li>08 15 22 28 32 03 10</li>
+                        <li>06 14 19 25 33 05 08</li>
+                        <li>09 16 21 27 31 02 11</li>
+                        <li>07 13 23 26 34 04 09</li>
+                        <li>10 17 20 29 30 01 12</li>
+                    </ul>
+                </div>
+                <div class="group">
+                    <h3>第二串号码</h3>
+                    <ul>
+                        <li>01 09 24 28 34 09 12</li>
+                        <li>03 11 17 23 32 04 11</li>
+                        <li>06 14 21 27 35 02 10</li>
+                        <li>02 12 19 26 33 01 08</li>
+                        <li>04 09 16 25 30 07 12</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <button id="checkBtn" onclick="checkLottery()">立即查询</button>
+        
+        <div id="results" class="results"></div>
+    </div>
+    
+    <script>
+        function checkLottery() {
+            const btn = document.getElementById('checkBtn');
+            btn.disabled = true;
+            btn.textContent = '查询中...';
+            
+            fetch('/check')
+                .then(response => response.json())
+                .then(data => {
+                    displayResults(data);
+                })
+                .catch(error => {
+                    document.getElementById('results').innerHTML = 
+                        `<div class="error">查询失败: ${error.message}</div>`;
+                })
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.textContent = '立即查询';
+                });
+        }
+        
+        function displayResults(data) {
+            let html = `
+                <h2>查询结果</h2>
+                <div class="draw-info">
+                    <h3>第${data.draw_info.period}期开奖号码</h3>
+                    <div class="draw-numbers">
+                        <span class="front">${data.draw_info.numbers.front.join(' ')}</span>
+                        <span class="back">${data.draw_info.numbers.back.join(' ')}</span>
+                    </div>
+                </div>
+            `;
+            
+            for (let group in data.results) {
+                html += `<h3>${group}中奖情况</h3>`;
+                data.results[group].forEach(result => {
+                    html += `
+                        <div class="result-item">
+                            <span class="numbers">${result.numbers}</span>
+                            <span class="prize">¥${result.prize.toLocaleString()}</span>
+                        </div>
+                    `;
+                });
+            }
+            
+            html += `
+                <div class="total">
+                    <strong>总奖金: ¥${data.total_prize.toLocaleString()}</strong>
+                </div>
+            `;
+            
+            document.getElementById('results').innerHTML = html;
+        }
+    </script>
+</body>
+</html>

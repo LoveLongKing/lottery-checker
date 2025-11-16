@@ -1,0 +1,107 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.user-numbers {
+    margin: 30px 0;
+}
+
+.number-groups {
+    display: flex;
+    justify-content: space-around;
+}
+
+.group {
+    flex: 1;
+    margin: 0 10px;
+}
+
+.group ul {
+    list-style: none;
+    padding: 0;
+}
+
+.group li {
+    padding: 5px;
+    margin: 5px 0;
+    background: #e3f2fd;
+    border-radius: 5px;
+}
+
+button {
+    display: block;
+    margin: 30px auto;
+    padding: 15px 30px;
+    font-size: 18px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1976D2;
+}
+
+.results {
+    margin-top: 30px;
+}
+
+.draw-numbers {
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.front {
+    color: #f44336;
+    margin-right: 20px;
+}
+
+.back {
+    color: #4CAF50;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    margin: 5px 0;
+    background: #f9f9f9;
+    border-radius: 5px;
+}
+
+.prize {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.total {
+    text-align: center;
+    font-size: 24px;
+    color: #f44336;
+    margin-top: 20px;
+}
+
+.error {
+    color: #f44336;
+    text-align: center;
+    padding: 20px;
+}
